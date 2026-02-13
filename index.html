@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brisbane Water Quality Analysis | PBL 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a4d8f;
+            --secondary: #1e88e5;
+            --accent: #00acc1;
+            --dark: #1a1a2e;
+            --light: #f4f9fc;
+            --text: #2c3e50;
+            --water-gradient: linear-gradient(135deg, #0a4d8f 0%, #1e88e5 50%, #00acc1 100%);
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--light);
+        }
+
+        /* Animated Water Background */
+        .water-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(180deg, #e3f2fd 0%, #bbdefb 100%);
+            overflow: hidden;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 200px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,100 600,50 T1200,50 L1200,120 L0,120 Z" fill="%2390caf9" opacity="0.3"/></svg>');
+            animation: wave 15s linear infinite;
+        }
+
+        .wave:nth-child(2) {
+            bottom: 10px;
+            animation: wave 20s linear infinite reverse;
+            opacity: 0.5;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .muj-logo {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            background: var(--water-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .student-info {
+            text-align: right;
+            font-size: 0.9rem;
+        }
+
+        .student-info strong {
+            display: block;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .reg-no {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* Navigation Menu */
+        nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 0.5rem 5%;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 88px;
+            z-index: 99;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary);
+            background: rgba(30, 136, 229, 0.15);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--water-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 5% 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: var(--water-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out 0.5s both;
+            text-align: center;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #546e7a;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.7s both;
+            text-align: center;
+        }
+
+        .hypothesis {
+            background: white;
+            padding: 2rem 2.5rem;
+            border-radius: 15px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #37474f;
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        /* Section Styling */
+        section {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 5%;
+            animation: fadeInUp 1s ease-out both;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: var(--water-gradient);
+            border-radius: 2px;
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(30, 136, 229, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(30, 136, 229, 0.2);
+        }
+
+        .card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            color: #546e7a;
+            line-height: 1.7;
+        }
+
+        /* Literature Review Table */
+        .literature-table {
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            margin-top: 2rem;
+        }
+
+        .literature-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .literature-table th {
+            background: var(--water-gradient);
+            color: white;
+            padding: 1.2rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .literature-table td {
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            color: #546e7a;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        .literature-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .literature-table tr:hover {
+            background: #f5f9fc;
+        }
+
+        .literature-table td:first-child {
+            font-weight: 600;
+            color: var(--primary);
+            text-align: center;
+            width: 80px;
+        }
+
+        .literature-table strong {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .author-link {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 1px dashed var(--secondary);
+        }
+
+        .author-link:hover {
+            color: var(--primary);
+            border-bottom: 1px solid var(--primary);
+            background: rgba(30, 136, 229, 0.05);
+        }
+
+        /* Methodology Section */
+        .methodology-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .method-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.4s ease;
+            border-top: 4px solid var(--accent);
+        }
+
+        .method-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(30, 136, 229, 0.15);
+        }
+
+        .method-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .method-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .method-details {
+            color: #546e7a;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Results Section */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(30, 136, 229, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(30, 136, 229, 0.4);
+        }
+
+        .model-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .metric {
+            margin: 1rem 0;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 0.3rem;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'DM Serif Display', serif;
+        }
+
+        /* Dashboard Section */
+        .dashboard-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .dashboard-container h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .dashboard-image {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.15);
+            transition: transform 0.4s ease;
+        }
+
+        .dashboard-image:hover {
+            transform: scale(1.02);
+        }
+
+        /* Live Demo Button */
+        .demo-section {
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .demo-btn {
+            display: inline-block;
+            background: var(--water-gradient);
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(30, 136, 229, 0.3);
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(30, 136, 229, 0.4);
+        }
+
+        /* Team Section */
+        .team-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-top: 2rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            transition: all 0.4s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .member-role {
+            font-size: 1rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .member-name {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .member-details {
+            color: #546e7a;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .methodology-grid,
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                top: 140px;
+                padding: 0.4rem 5%;
+            }
+
+            .nav-container {
+                gap: 0.5rem;
+            }
+
+            .nav-link {
+                font-size: 0.75rem;
+                padding: 0.25rem 0.6rem;
+            }
+
+            .literature-table {
+                overflow-x: auto;
+            }
+
+            .literature-table table {
+                min-width: 800px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            header .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .logo-container {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .muj-logo {
+                height: 40px;
+            }
+
+            .student-info {
+                text-align: center;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .fade-in:nth-child(1) { animation-delay: 0.1s; }
+        .fade-in:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <div class="water-bg">
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="mujlogo.jpg" alt="MUJ Logo" class="muj-logo">
+                <div class="logo">PBL 2026 | CSE</div>
+            </div>
+            <div class="student-info">
+                <strong>Sanskriti Saxena</strong>
+                <span class="reg-no">Reg No: 23FE10CSE00689</span>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#problem" class="nav-link">Problem</a>
+            <a href="#literature" class="nav-link">Literature Review</a>
+            <a href="#research" class="nav-link">Innovation</a>
+            <a href="#methodology" class="nav-link">Methodology</a>
+            <a href="#results" class="nav-link">Results</a>
+            <a href="#dashboard" class="nav-link">Dashboard</a>
+            <a href="#team" class="nav-link">Team</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="home">
+            <h1 class="hero-title">Water Quality Analysis</h1>
+            <p class="hero-subtitle">Predictive Modeling & Environmental Monitoring Dashboard</p>
+            <div class="hypothesis">
+                <strong>Research Objective:</strong> Develop predictive models to accurately forecast dissolved oxygen levels in Brisbane water bodies using multi-parameter environmental data, enabling proactive water quality management and ecosystem health monitoring.
+            </div>
+        </section>
+
+        <section id="problem">
+            <h2 class="section-title">Problem Statement</h2>
+            <div class="card-grid">
+                <div class="card fade-in">
+                    <h3>🌊 Challenge</h3>
+                    <p>Water quality degradation poses significant risks to aquatic ecosystems and public health. Real-time monitoring and accurate prediction of key parameters like dissolved oxygen are critical for environmental management.</p>
+                </div>
+                <div class="card fade-in">
+                    <h3>📊 Dataset</h3>
+                    <p>Brisbane water quality dataset containing 30,894 records with 20 parameters including temperature, pH, salinity, chlorophyll, turbidity, and dissolved oxygen measurements collected over multiple months.</p>
+                </div>
+                <div class="card fade-in">
+                    <h3>🎯 Solution Approach</h3>
+                    <p>Comprehensive data analysis, preprocessing, outlier detection, and development of multiple machine learning models to predict dissolved oxygen levels with high accuracy.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="literature">
+            <h2 class="section-title">Literature Review</h2>
+            <div class="card">
+                <h3>📚 Related Research</h3>
+                <p>A comprehensive analysis of recent studies on water quality prediction using machine learning reveals consistent use of ensemble methods (Random Forest, XGBoost) and the importance of feature interpretability. Our work builds upon these foundations while addressing the specific challenges of dissolved oxygen prediction in Brisbane water bodies.</p>
+            </div>
+            
+            <div class="literature-table">
+                <!-- TO ADD YOUR RESEARCH PAPER LINKS: 
+                     Replace the "#" in href with your actual paper URLs.
+                     For example: href="https://doi.org/10.xxxx/xxxxx" 
+                     or href="https://yourlink.com/paper.pdf" -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th>S/N</th>
+                            <th>Authors</th>
+                            <th>Abstract</th>
+                            <th>Technology/Methods</th>
+                            <th>Key Results</th>
+                            <th>Conclusions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><a href="https://drive.google.com/file/d/1XtQdWiEXItzDXAa-d_CE43ragHNiamdq/view?usp=drive_link" class="author-link" title="Click to view paper">Chukwuemeka et al. (2026)</a></td>
+                            <td>Hybrid AI model (LSTM, XGBoost, K-Means) predicts water quality and uncovers contamination clusters in Nigeria's Niger Delta with limited data.</td>
+                            <td>LSTM, XGBoost, K-Means, PCA</td>
+                            <td>R²=0.95; dominant drivers: iron, nitrate, EC; spatial clusters match pollution zones.</td>
+                            <td>Hybrid AI enhances predictive accuracy and interpretability for water management in data-scarce environments.</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><a href="https://drive.google.com/file/d/1K0If7htNRJ4qa24huDjlnokHkhXkZBNz/view?usp=drive_link" class="author-link" title="Click to view paper">Nefla et al. (2026)</a></td>
+                            <td>ML algorithms evaluate pollution sources in China's Luoqing River, providing interpretable water quality insights.</td>
+                            <td>Random Forest, XGBoost, SHAP</td>
+                            <td>AUC=0.96; nitrates and organics dominate pollution; robust validation.</td>
+                            <td>ML models are dependable for water quality assessment, with interpretability informing pollution control.</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><a href="https://drive.google.com/file/d/16zzuPlFm_k7Pr-ntBdVwE9FiEms_igHm/view?usp=drive_link" class="author-link" title="Click to view paper">Zhang et al. (2026)</a></td>
+                            <td>Ensemble models with interpretability techniques predict pollution zones in Chinese river basins with limited data.</td>
+                            <td>Random Forest, Gradient Boosting, Feature Importance Analysis</td>
+                            <td>Spatial delineation of pollution; key factors: nitrogen compounds, organics.</td>
+                            <td>Ensemble ML approaches effectively predict and locate pollution in resource-limited settings.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="research">
+            <h2 class="section-title">Research Gap & Innovation</h2>
+            <div class="card">
+                <h3>💡 What Makes This Different</h3>
+                <p><strong>Multi-Model Comparison:</strong> Comprehensive evaluation of Linear Regression, Random Forest, and XGBoost models to identify the optimal predictive approach for water quality forecasting.</p>
+                <p style="margin-top: 1rem;"><strong>Interactive Visualization:</strong> Integration of advanced data visualization techniques including polar plots, 3D surface plots, network graphs, and an interactive Power BI dashboard for stakeholder engagement.</p>
+                <p style="margin-top: 1rem;"><strong>Real-World Application:</strong> Focus on dissolved oxygen prediction—a critical indicator of water quality that directly impacts aquatic life and ecosystem health.</p>
+            </div>
+        </section>
+
+        <section id="methodology">
+            <h2 class="section-title">System Methodology</h2>
+            <div class="methodology-grid">
+                <div class="method-card fade-in">
+                    <div class="method-icon">📥</div>
+                    <h3>Data Input</h3>
+                    <div class="method-details">
+                        <strong>Source:</strong> Brisbane Water Quality Dataset<br>
+                        <strong>Size:</strong> 30,894 records<br>
+                        <strong>Features:</strong> Temperature, pH, Salinity, Chlorophyll, DO, Turbidity, Conductivity, Water Speed & Direction<br>
+                        <strong>Preprocessing:</strong> Missing value imputation, outlier detection using Z-scores, feature scaling
+                    </div>
+                </div>
+                <div class="method-card fade-in">
+                    <div class="method-icon">🤖</div>
+                    <h3>ML Models</h3>
+                    <div class="method-details">
+                        <strong>Linear Regression:</strong> Baseline model with feature scaling<br>
+                        <strong>Random Forest:</strong> Ensemble method with 100 estimators<br>
+                        <strong>XGBoost:</strong> Gradient boosting with optimized hyperparameters (200 estimators, learning rate 0.05, max depth 5)<br>
+                        <strong>Target:</strong> Dissolved Oxygen prediction
+                    </div>
+                </div>
+                <div class="method-card fade-in">
+                    <div class="method-icon">📊</div>
+                    <h3>Visualization</h3>
+                    <div class="method-details">
+                        <strong>EDA:</strong> Time series analysis, correlation heatmaps, boxplots, histograms<br>
+                        <strong>Advanced:</strong> Polar plots, 3D surface plots, network graphs<br>
+                        <strong>Dashboard:</strong> Interactive Power BI dashboard with parameter tracking, temporal analysis, and variance monitoring
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="results">
+            <h2 class="section-title">Results & Performance</h2>
+            <div class="results-grid">
+                <div class="result-card fade-in">
+                    <div class="model-name">Linear Regression</div>
+                    <div class="metric">
+                        <div class="metric-label">R² Score</div>
+                        <div class="metric-value">99.71%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">RMSE</div>
+                        <div class="metric-value">0.034</div>
+                    </div>
+                </div>
+                <div class="result-card fade-in">
+                    <div class="model-name">Random Forest</div>
+                    <div class="metric">
+                        <div class="metric-label">R² Score</div>
+                        <div class="metric-value">99.82%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">RMSE</div>
+                        <div class="metric-value">0.027</div>
+                    </div>
+                    <div style="margin-top: 1rem; background: rgba(255,255,255,0.2); padding: 0.5rem; border-radius: 5px;">
+                        <strong>🏆 BEST MODEL</strong>
+                    </div>
+                </div>
+                <div class="result-card fade-in">
+                    <div class="model-name">XGBoost</div>
+                    <div class="metric">
+                        <div class="metric-label">R² Score</div>
+                        <div class="metric-value">99.73%</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">RMSE</div>
+                        <div class="metric-value">0.032</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 3rem;">
+                <h3>📈 Key Findings</h3>
+                <p><strong>Outstanding Performance:</strong> All three models achieved exceptional accuracy (>99.7% R² score) in predicting dissolved oxygen levels, demonstrating the strong correlation between environmental parameters and DO concentration.</p>
+                <p style="margin-top: 1rem;"><strong>Random Forest Superiority:</strong> The Random Forest model outperformed others with the lowest RMSE (0.027), making it the optimal choice for deployment in water quality monitoring systems.</p>
+                <p style="margin-top: 1rem;"><strong>Feature Importance:</strong> Dissolved Oxygen (% Saturation), Temperature, and Salinity showed the strongest correlations with DO levels, providing insights for efficient sensor deployment.</p>
+            </div>
+        </section>
+
+        <section id="dashboard">
+            <h2 class="section-title">Interactive Dashboard</h2>
+            <div class="dashboard-container">
+                <h3>Power BI Water Quality Analysis Dashboard</h3>
+                <img src="dash.png" alt="Water Quality Analysis Dashboard" class="dashboard-image">
+                <p style="text-align: center; margin-top: 1.5rem; color: #546e7a;">
+                    Interactive dashboard featuring temporal parameter analysis, variance tracking, day-of-week patterns, and comprehensive water quality metrics visualization
+                </p>
+            </div>
+        </section>
+
+        <section class="demo-section">
+            <a href="https://github.com/Sanskriti0109/Water-Quality-Analysis" target="_blank" class="demo-btn">
+                VIEW JUPYTER NOTEBOOK & CODE
+            </a>
+        </section>
+
+        <section id="team">
+            <h2 class="section-title">Academic Credits</h2>
+            <div class="team-section">
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-role">Project Guide</div>
+                        <div class="member-name">Dr. Shweta Sharma</div>
+                        <div class="member-details">Faculty Mentor<br>Department of Computer Science & Engineering</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-role">Student Name</div>
+                        <div class="member-name">Sanskriti Saxena</div>
+                        <div class="member-details">Registration No: 23FE10CSE00689<br>Department of Computer Science & Engineering</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Manipal University Jaipur</div>
+            <p>Department of Computer Science & Engineering • Project-Based Learning 2026</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                Water Quality Analysis - Predictive Modeling & Dashboard
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.8s ease-out';
+            observer.observe(section);
+        });
+
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
